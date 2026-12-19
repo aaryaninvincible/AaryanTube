@@ -304,7 +304,7 @@ void testRelease() {
     CHECK_THROWS(up::parseRelease("{not json"), "parse");
     CHECK_THROWS(up::parseRelease(R"({"name":"x"})"), "tag_name");
     CHECK_THROWS(up::parseRelease("[1,2]"), "tag_name");
-    CHECK(up::updateUrl() == "https://api.github.com/repos/shadesofdeath/ShadeTube/releases/latest");
+    CHECK(up::updateUrl() == "https://api.github.com/repos/aaryaninvincible/AaryanTube/releases/latest");
 }
 
 void testZip(const fs::path& root, const fs::path& distZipPath, const std::string& distVersion, fs::path* appExe) {

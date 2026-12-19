@@ -50,7 +50,7 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr char kLatestUrl[] = "https://api.github.com/repos/shadesofdeath/ShadeTube/releases/latest";
+constexpr char kLatestUrl[] = "https://api.github.com/repos/aaryaninvincible/AaryanTube/releases/latest";
 
 std::string lower(std::string_view s) {
     std::string out(s);
@@ -353,10 +353,14 @@ Release parseRelease(std::string_view json) {
 
 const Asset* pickAsset(const Release& r) {
 #ifdef __ANDROID__
-    // Android: the release's APK, ShadeTube-<ver>-android.apk (.github/workflows/android.yml), and nothing else.
-    const std::string apk = "shadetube-" + lower(r.version) + "-android.apk";
-    for (const auto& a : r.assets)
-        if (lower(a.name) == apk) return &a;
+    // Android: the release's APK, AaryanTube-<ver>-android.apk (.github/workflows/android.yml), and nothing else.
+    // (ShadeTube-<ver>-android.apk is still accepted: releases made before the rename.)
+    const std::string apk = "aaryantube-" + lower(r.version) + "-android.apk";
+    const std::string legacy = "shadetube-" + lower(r.version) + "-android.apk";
+    for (const auto& a : r.assets) {
+        const std::string n = lower(a.name);
+        if (n == apk || n == legacy) return &a;
+    }
     return nullptr;
 #endif
     const std::string exact = "shadetube-" + lower(r.version) + "-win64.zip";
@@ -381,7 +385,7 @@ std::string updateUrl() {
     return url.empty() ? std::string(kLatestUrl) : url;
 }
 
-std::string userAgent() { return "ShadeTube/" + currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)"; }
+std::string userAgent() { return "AaryanTube/" + currentVersion() + " (+https://github.com/aaryaninvincible/AaryanTube)"; }
 
 CheckResult check(std::string_view runningVersion) {
     const std::string url = updateUrl();

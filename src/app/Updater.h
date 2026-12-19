@@ -68,7 +68,7 @@ Release parseRelease(std::string_view json);   // throws on malformed JSON / a m
 const Asset* pickAsset(const Release& r);
 std::vector<std::string> findSha256(std::string_view text);   // 64-hex tokens on lines that mention sha256
 std::string updateUrl();   // SHADETUBE_UPDATE_URL, else the GitHub API latest-release URL
-std::string userAgent();   // "ShadeTube/<ver> (+https://github.com/shadesofdeath/ShadeTube)"
+std::string userAgent();   // "AaryanTube/<ver> (+https://github.com/aaryaninvincible/AaryanTube)"
 
 enum class CheckStatus { UpToDate, Available, NoReleases };
 struct CheckResult {

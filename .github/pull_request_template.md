@@ -21,4 +21,4 @@
 - [ ] New network requests, dependencies or build / CI changes are described above (host, what is sent, when)
 - [ ] docs/DEVELOPMENT.md updated where behaviour changed
 
-See [CONTRIBUTING.md](https://github.com/shadesofdeath/ShadeTube/blob/main/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/aaryaninvincible/AaryanTube/blob/main/CONTRIBUTING.md).

@@ -135,7 +135,7 @@ public:
     Client(const Client&) = delete;
     Client& operator=(const Client&) = delete;
 
-    // "AaryanTube/0.4.0 (+https://github.com/shadesofdeath/ShadeTube)"; set once at startup (initInternetRadio).
+    // "AaryanTube/0.4.0 (+https://github.com/aaryaninvincible/AaryanTube)"; set once at startup (initInternetRadio).
     void setUserAgent(std::string userAgent);
     // Tests: use these servers instead of the discovery (empty = discover again).
     void setServers(std::vector<std::string> hosts);

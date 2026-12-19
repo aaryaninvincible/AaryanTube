@@ -938,7 +938,7 @@ songs named in the title) qualify. A SoundCloud stand-in plays for this time onl
   in use are deleted by a detached helper once the process has exited. The installed copy refreshes its
   `DisplayVersion` / `EstimatedSize` at every start (after an in-app update).
 - **Updater** (`app/Updater`, UI in `AboutSettings.cpp`): at most once a day, ~20 s after startup, it queries
-  `api.github.com/repos/shadesofdeath/ShadeTube/releases/latest`. *Download and install* downloads the asset
+  `api.github.com/repos/aaryaninvincible/AaryanTube/releases/latest`. *Download and install* downloads the asset
   (`ShadeTube-<ver>-win64.zip`, else any ShadeTube zip or exe, never the setup: a name with `setup` / `installer`; an
   installed and a portable copy both update from the zip) in ranged chunks, checks its SHA-256 against GitHub's
   asset digest and any `sha256: <hex>` line in the release notes, extracts `ShadeTube.exe` with a built-in ZIP reader,
@@ -5945,8 +5945,8 @@ listener is, the store; `audiobooks_test`) and `app/AudiobooksPage.cpp` (the pag
   each opened book, fetched again after 7 days, any age when offline (the book page and *Devam et* work without a
   network once a book was opened). Lists are cached in memory for 10 minutes (48 at most).
 - **Network**: only `archive.org` (the search, item thumbnails, the MP3s through its download redirects) and
-  `librivox.org` (the API, the RSS feed, some covers), with the app's User-Agent `ShadeTube/<version>
-  (+https://github.com/shadesofdeath/ShadeTube)` and `Accept`. What is sent: the search words, the browse language's
+  `librivox.org` (the API, the RSS feed, some covers), with the app's User-Agent `AaryanTube/<version>
+  (+https://github.com/aaryaninvincible/AaryanTube)` and `Accept`. What is sent: the search words, the browse language's
   codes, a genre name, a book id, page numbers. When: a search (450 ms after typing stops, or the Search page's chip
   shown), the page's two shelves, a genre / list page and *Daha fazla yükle*, a book opened or played the first time
   (then weekly), a section streamed or downloaded.

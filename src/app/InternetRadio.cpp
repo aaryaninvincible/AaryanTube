@@ -759,7 +759,7 @@ std::string encodeUuids(const std::vector<std::string>& uuids, size_t from, size
 struct Client::Impl {
     mutable std::mutex mu;
     std::mutex discoveryMu;           // serializes server discovery (held without `mu`)
-    std::string userAgent = "AaryanTube (+https://github.com/shadesofdeath/ShadeTube)";
+    std::string userAgent = "AaryanTube (+https://github.com/aaryaninvincible/AaryanTube)";
     std::vector<std::string> hosts;   // shuffled once per discovery; hosts[current] is tried first
     size_t current = 0;
     bool pinned = false;              // setServers() (tests)
